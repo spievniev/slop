@@ -219,6 +219,10 @@ static int init_tty(TTY *tty) {
     close(STDOUT_FILENO);
     close(STDERR_FILENO);
 
+    // TTY must be chown-ed before hanging up to prevent new access.
+    if (chown_tty(0) != 0) return -1;
+
+    // Reset TTY, closing fd in other processes that use it.
     struct sigaction old_act = ignore_sig(SIGHUP);
     vhangup();
     restore_sig_handler(SIGHUP, old_act);
@@ -226,7 +230,6 @@ static int init_tty(TTY *tty) {
     // Start a new session and reopen the TTY to make it the controlling terminal.
     setsid();
     if (open_tty(tty->path) != 0) return -1;
-    if (chown_tty(0) != 0) return -1;
     if (set_tty_attributes() != 0) return -1;
 
     // Make the current process the foreground job of the session.
