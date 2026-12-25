@@ -213,12 +213,12 @@ static int init_tty(TTY *tty) {
         return -1;
     }
 
+    // TTY must be chown-ed before hanging up to prevent new access.
+    if (chown_tty(0) != 0) return -1;
+
     close(STDIN_FILENO);
     close(STDOUT_FILENO);
     close(STDERR_FILENO);
-
-    // TTY must be chown-ed before hanging up to prevent new access.
-    if (chown_tty(0) != 0) return -1;
 
     // Reset TTY, closing fd in other processes that use it.
     struct sigaction old_act = ignore_sig(SIGHUP);
