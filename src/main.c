@@ -25,8 +25,8 @@
 #include <utmpx.h>
 #include "args.h"
 
-#ifndef __has__attribute
-#define __has__attribute(attribute) 0
+#ifndef __has_attribute
+#define __has_attribute(attribute) 0
 #endif
 
 #if __has_attribute(unused)
