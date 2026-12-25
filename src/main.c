@@ -59,10 +59,7 @@ typedef struct {
 
 static volatile sig_atomic_t should_exit = false;
 
-static void sig_handler(UNUSED int signal) {
-    should_exit = true;
-    syslog(LOG_INFO, "Received signal %d. Terminating", signal);
-}
+static void sig_handler(UNUSED int signal) { should_exit = true; }
 
 static pid_t child_pid = -1;
 static void parent_sig_handler(UNUSED int signal) {
