@@ -547,7 +547,9 @@ int main(int argc, char **argv) {
 
     if (*focus_tty) {
         ASSERT(tty.number != NULL);
-        ioctl(STDIN_FILENO, VT_ACTIVATE, atoi(tty.number));
+        if (ioctl(STDIN_FILENO, VT_ACTIVATE, atoi(tty.number)) != 0) {
+            syslog(LOG_ERR, "Failed to focus TTY: %s", strerror(errno));
+        }
     }
 
     pam_handle_t *pamh = pamx_init(&tty, *provided_username);
