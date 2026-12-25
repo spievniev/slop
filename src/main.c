@@ -323,7 +323,7 @@ static pam_handle_t *pamx_init(const TTY *tty, const char *username) {
     pam_handle_t *pamh = NULL;
     int result = pam_start("slop", username, &conv, &pamh);
     if (result != PAM_SUCCESS) {
-        log_pam_error("start", pamh, result);
+        syslog(LOG_ERR, "Failed to start PAM");
         return NULL;
     }
 
