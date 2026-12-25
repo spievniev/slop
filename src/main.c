@@ -388,14 +388,20 @@ static int pamx_open_session(pam_handle_t *pamh) {
     ASSERT(pamh != NULL);
 
     int result = pam_open_session(pamh, 0);
-    if (should_exit) return -1;
+    if (should_exit) {
+        pam_close_session(pamh, 0);
+        return -1;
+    }
     if (result != PAM_SUCCESS) {
         log_pam_error("open_session", pamh, result);
         return -1;
     }
 
     result = pam_setcred(pamh, PAM_ESTABLISH_CRED);
-    if (should_exit) return -1;
+    if (should_exit) {
+        pam_close_session(pamh, 0);
+        return -1;
+    }
     if (result != PAM_SUCCESS) {
         log_pam_error("setcred", pamh, result);
         pam_close_session(pamh, 0);
