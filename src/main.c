@@ -226,7 +226,8 @@ static int init_tty(TTY *tty) {
     restore_sig_handler(SIGHUP, old_act);
 
     // Start a new session and reopen the TTY to make it the controlling terminal.
-    if (setsid() == -1) return -1;
+    // `setsid` returns -1 if process is already session leader, so its return isn't checked.
+    setsid();
     if (open_tty(tty->path) != 0) return -1;
     if (set_tty_attributes() != 0) return -1;
 
