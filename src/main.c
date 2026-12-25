@@ -415,6 +415,11 @@ static int pamx_open_session(pam_handle_t *pamh) {
 static int init_environ(pam_handle_t *pamh, const struct passwd *pwd) {
     ASSERT(pamh != NULL && pwd != NULL);
 
+    if (clearenv() != 0) {
+        syslog(LOG_ERR, "Failed to clear environment variable: %s", strerror(errno));
+        return -1;
+    }
+
     if (setenv("TERM", "linux", 0) != 0 ||          //
         setenv("HOME", pwd->pw_dir, 1) != 0 ||      //
         setenv("USER", pwd->pw_name, 1) != 0 ||     //
