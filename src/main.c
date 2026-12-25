@@ -222,11 +222,11 @@ static int init_tty(TTY *tty) {
 
     // Reset TTY, closing fd in other processes that use it.
     struct sigaction old_act = ignore_sig(SIGHUP);
-    vhangup();
+    if (vhangup() != 0) return -1;
     restore_sig_handler(SIGHUP, old_act);
 
     // Start a new session and reopen the TTY to make it the controlling terminal.
-    setsid();
+    if (setsid() == -1) return -1;
     if (open_tty(tty->path) != 0) return -1;
     if (set_tty_attributes() != 0) return -1;
 
