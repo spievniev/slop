@@ -591,7 +591,8 @@ int main(int argc, char **argv) {
     close(STDOUT_FILENO);
     close(STDERR_FILENO);
 
-    sigset_t signals = {0};
+    sigset_t signals;
+    sigemptyset(&signals);
     sigaddset(&signals, SIGHUP);
     sigaddset(&signals, SIGTERM);
     sigprocmask(SIG_BLOCK, &signals, NULL);
