@@ -604,7 +604,7 @@ int main(int argc, char **argv) {
         set_sig_handler(SIGTERM, parent_sig_handler, 0);
         sigprocmask(SIG_UNBLOCK, &signals, NULL);
 
-        while (wait(NULL) == -1 && errno == EINTR);
+        while (waitpid(pid, NULL, 0) == -1 && errno == EINTR);
 
         success = true;
         goto exit4;
