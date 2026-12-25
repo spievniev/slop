@@ -11,6 +11,7 @@
 #include <security/pam_misc.h>
 #include <signal.h>
 #include <stdbool.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -530,7 +531,7 @@ int main(int argc, char **argv) {
         goto exit1;
     }
 
-    if (*retry_delay <= 0) {
+    if (*retry_delay <= 0 || *retry_delay >= INT32_MAX) {
         fprintf(stderr, "Retry delay must be a positive integer.\n");
         syslog(LOG_CRIT, "Invalid argument: retry delay must be a positive integer");
         goto exit1;
