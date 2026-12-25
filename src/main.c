@@ -464,7 +464,7 @@ static struct passwd *get_passwd(const char *username, char **buffer) {
         return NULL;
     }
 
-    if (passwd->pw_shell == NULL) passwd->pw_shell = _PATH_BSHELL;
+    if (passwd->pw_shell == NULL || strcmp(passwd->pw_shell, "") == 0) passwd->pw_shell = _PATH_BSHELL;
     return passwd;
 }
 
